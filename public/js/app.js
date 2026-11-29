@@ -334,10 +334,46 @@ async function translateTexts(texts, target, source = 'auto') {
         trCacheSet(`${target}|${hashText(texts[i])}`, value);
       });
     } catch {
-      ok = false;
+      // Respaldo: algunos hostings (p. ej. Vercel) son bloqueados por el traductor;
+      // en ese caso traducimos directamente desde el navegador del visitante.
+      const fallback = await translateInBrowser(slice.map((i) => texts[i]), target, source);
+      if (!fallback) { ok = false; continue; }
+      slice.forEach((i, j) => {
+        result[i] = fallback[j];
+        trCacheSet(`${target}|${hashText(texts[i])}`, fallback[j]);
+      });
     }
   }
   return { texts: result, ok };
+}
+
+/** Traduce en el navegador (máx. 6 peticiones simultáneas, textos troceados por frases). */
+async function translateInBrowser(list, target, source = 'auto') {
+  const translateOne = async (text) => {
+    if (!text || !text.trim()) return text;
+    const parts = text.length <= 1800 ? [text] : text.match(/[^.!?…]+[.!?…]*\s*/g).reduce((acc, s) => {
+      if ((acc[acc.length - 1] || '').length + s.length > 1800) acc.push(s); else acc[acc.length - 1] = (acc[acc.length - 1] || '') + s;
+      return acc;
+    }, ['']);
+    const out = [];
+    for (const part of parts.filter(Boolean)) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=${encodeURIComponent(source)}&tl=${target}&q=${encodeURIComponent(part)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`translate ${res.status}`);
+      const data = await res.json();
+      out.push((data[0] || []).map((s) => s[0]).join(''));
+    }
+    return out.join(' ');
+  };
+  try {
+    const results = new Array(list.length);
+    const queue = list.map((text, i) => ({ text, i }));
+    const worker = async () => { while (queue.length) { const { text, i } = queue.shift(); results[i] = await translateOne(text); } };
+    await Promise.all(Array.from({ length: Math.min(6, queue.length) }, worker));
+    return results;
+  } catch {
+    return null;
+  }
 }
 
 /* ==========================================================================
