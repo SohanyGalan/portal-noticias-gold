@@ -15,6 +15,7 @@ const healthHandler = require('./api/health');
 const newsHandler = require('./api/news');
 const articleFullHandler = require('./api/article-full');
 const translateHandler = require('./api/translate');
+const imageHandler = require('./api/image');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -38,6 +39,7 @@ app.get('/api/health', wrap(healthHandler));
 app.get('/api/news', wrap(newsHandler));
 app.get('/api/article-full', wrap(articleFullHandler));
 app.post('/api/translate', wrap(translateHandler));
+app.get('/api/image', wrap(imageHandler));
 
 app.use('/api', (req, res) => res.status(404).json({ status: 'error', code: 404, message: 'Endpoint no encontrado' }));
 

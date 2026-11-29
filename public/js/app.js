@@ -508,6 +508,7 @@ function cardHtml(article, i) {
 function renderCards() {
   el.grid.setAttribute('aria-busy', 'false');
   el.grid.innerHTML = state.items.map(cardHtml).join('');
+  document.dispatchEvent(new CustomEvent('soha:render'));
 }
 
 async function translateCards(token) {
@@ -525,6 +526,7 @@ async function translateCards(token) {
     card.querySelector('[data-role="flag"]').hidden = false;
   });
   renderTicker();
+  document.dispatchEvent(new CustomEvent('soha:translated'));
 }
 
 function renderTicker() {
@@ -743,7 +745,10 @@ class AurumVoice {
   }
 }
 
-const voice = new AurumVoice(updateTtsUi);
+const voice = new AurumVoice((v) => {
+  updateTtsUi(v);
+  document.dispatchEvent(new CustomEvent('soha:voice', { detail: v }));
+});
 
 function updateTtsUi(v = voice) {
   el.ttsConsole.dataset.state = v.state;
@@ -1134,6 +1139,7 @@ function bindEvents() {
     storage.set('aurum_lang', state.ui);
     voice.stop();
     applyI18n();
+    document.dispatchEvent(new CustomEvent('soha:lang'));
     if (state.items.length) {
       renderCards();
       renderTicker();
@@ -1322,5 +1328,17 @@ async function init() {
     'background:linear-gradient(135deg,#FFF2A3,#F5C518,#D4AF37,#996515);color:#1A1206;font:700 14px Cinzel,serif;padding:6px 12px;border-radius:6px',
     'color:#D4AF37;font:italic 12px Georgia,serif');
 }
+
+/** API interna para el módulo de funciones premium (premium.js). */
+window.SOHA = {
+  state, el, voice, LOCALES, FALLBACK_IMG, CATEGORIES,
+  tr, escapeHtml, safeUrl, hostOf, relativeTime, categoryLabel, langCodeOf,
+  openModal, setCategory, applyTheme, toast,
+  getModalArticle: () => modal.article,
+  setUiLang: (lang) => { el.uiLang.value = lang; el.uiLang.dispatchEvent(new Event('change')); },
+  search: (text) => { el.search.value = text; el.search.dispatchEvent(new Event('input')); },
+  titleOf: (a) => (a._tr && a._tr.lang === state.ui ? a._tr.title : a.title),
+  descOf: (a) => (a._tr && a._tr.lang === state.ui ? a._tr.description : a.description)
+};
 
 init();

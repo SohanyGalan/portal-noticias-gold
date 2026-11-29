@@ -47,6 +47,19 @@ Portal de noticias **Gold Editorial · Art Déco Nocturne** conectado a **NewsDa
 | **Backend** | Express local + Serverless Functions de Vercel que **comparten el mismo código** (`/api`). Errores 401/403/422/429/500/504 con mensajes amigables en el idioma activo. |
 | **Modo Demo** | Sin API Key (o con la cuota agotada) se activa un catálogo curado de 24 piezas completas en español repartidas en las 8 categorías. |
 
+## 🌟 Funciones premium (exclusivas de SOHA NEWS)
+
+| Función | Descripción |
+|---|---|
+| 📺 **Noticia de portada** | La noticia principal en un hero a pantalla ancha, estilo cadena internacional, con botones Leer, Escuchar y ♡. |
+| 🗂 **3 vistas del catálogo** | Cuadrícula (16 tarjetas simétricas), Lista y Revista (tarjetas destacadas a doble tamaño). Se recuerda la elección. |
+| ♡ **Favoritos** | Guarda noticias con un clic y consúltalas en el panel *Mis guardados* (persisten en el navegador). |
+| 🔥 **Tendencias** | Palabras clave calculadas en vivo a partir de los titulares; un clic las busca. |
+| 🎙 **Boletín por voz** | *Escuchar portada* lee los titulares como un noticiero, con sintonía de apertura y la tarjeta en curso resaltada. |
+| ⌨️ **Paleta de comandos** | `Ctrl + K`: cambia de sección, idioma, tema o vista, abre favoritos o busca, todo desde el teclado. |
+| 📱 **Crear historia** | Genera una imagen vertical 1080×1920 de la noticia (foto, titular y marca) lista para Instagram/WhatsApp. |
+| ✨ **Detalles** | Inclinación 3D de las tarjetas, sello *NUEVO* en las 3 noticias más recientes. |
+
 ## 💎 El toque SOHA
 
 Detalles exóticos que van más allá del enunciado:
@@ -87,7 +100,8 @@ portal-noticias-gold/
 │   ├── health.js               # GET /api/health
 │   ├── news.js                 # Proxy NewsData.io con caché TTL 15 min
 │   ├── article-full.js         # Extractor de artículo completo + detección de iframe
-│   └── translate.js            # Traducción ES / EN / FR
+│   ├── translate.js            # Traducción ES / EN / FR
+│   └── image.js                # Proxy de imágenes para "Crear historia"
 └── public/
     ├── index.html              # Frontend semántico, modal dual, i18n, autoría y footer
     ├── assets/                 # favicon.svg · logo.svg · fallback-news.svg
@@ -151,6 +165,7 @@ node server.js              # o doble clic en INICIAR_PORTAL_NOTICIAS.bat
 | GET | `/api/health` | — |
 | GET | `/api/news` | `category` (`top,business,technology,science,health,sports,entertainment,world`), `q`, `country` (`es,mx,us,co,ar,all`), `language` (`es,en,fr,all`), `image=1`, `page` (cursor), `ui` (`es,en,fr`) |
 | GET | `/api/article-full` | `url` (obligatorio), `mode=probe` (solo comprueba iframe), `ui` |
+| GET | `/api/image` | `url` de una imagen pública (para el lienzo de historias) |
 | POST | `/api/translate` | JSON `{ "texts": [...], "target": "en", "source": "auto" }` |
 
 Cabeceras de caché: `/api/news` → `s-maxage=600, stale-while-revalidate=300`; `/api/article-full` → `s-maxage=900`.

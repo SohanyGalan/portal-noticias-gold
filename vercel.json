@@ -13,6 +13,7 @@
     { "source": "/api/news", "destination": "/api/news" },
     { "source": "/api/article-full", "destination": "/api/article-full" },
     { "source": "/api/translate", "destination": "/api/translate" },
+    { "source": "/api/image", "destination": "/api/image" },
     { "source": "/((?!api/|css/|js/|assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
