@@ -586,8 +586,8 @@ async function createStory(a) {
 
     // Fondo de cadena
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#0A1F44');
-    bg.addColorStop(1, '#120A1E');
+    bg.addColorStop(0, '#3A0F2E');
+    bg.addColorStop(1, '#1A0816');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -597,13 +597,13 @@ async function createStory(a) {
     const photoH = 1120;
     if (photo) drawCover(ctx, photo, 0, 0, W, photoH);
     const fade = ctx.createLinearGradient(0, photoH * 0.45, 0, photoH);
-    fade.addColorStop(0, 'rgba(10,31,68,0)');
-    fade.addColorStop(1, '#0A1F44');
+    fade.addColorStop(0, 'rgba(58, 15, 46,0)');
+    fade.addColorStop(1, '#3A0F2E');
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, W, photoH);
     const topShade = ctx.createLinearGradient(0, 0, 0, 260);
-    topShade.addColorStop(0, 'rgba(10,31,68,.85)');
-    topShade.addColorStop(1, 'rgba(10,31,68,0)');
+    topShade.addColorStop(0, 'rgba(58, 15, 46,.85)');
+    topShade.addColorStop(1, 'rgba(58, 15, 46,0)');
     ctx.fillStyle = topShade;
     ctx.fillRect(0, 0, W, 260);
 
@@ -613,12 +613,12 @@ async function createStory(a) {
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 50px "Cinzel", Georgia, serif';
     ctx.fillText('SOHA NEWS', 210, 135);
-    ctx.fillStyle = '#FFD45C';
+    ctx.fillStyle = '#F5C97A';
     ctx.font = 'italic 600 28px "Playfair Display", Georgia, serif';
     ctx.fillText('The Gold Standard in Global Journalism', 212, 178);
 
     // Sello EN DIRECTO
-    ctx.fillStyle = '#A50E26';
+    ctx.fillStyle = '#9D174D';
     ctx.beginPath();
     ctx.roundRect(W - 300, 92, 230, 64, 8);
     ctx.fill();
@@ -631,7 +631,7 @@ async function createStory(a) {
     const cat = S.categoryLabel(a).toUpperCase();
     ctx.font = '700 30px "JetBrains Mono", monospace';
     const catW = ctx.measureText(cat).width + 56;
-    ctx.fillStyle = '#A50E26';
+    ctx.fillStyle = '#9D174D';
     ctx.fillRect(70, y, catW, 62);
     ctx.fillStyle = '#FFFFFF';
     ctx.fillText(cat, 98, y + 42);
@@ -647,7 +647,7 @@ async function createStory(a) {
     const desc = S.descOf(a);
     if (desc) {
       y += 14;
-      ctx.fillStyle = '#DCE4F2';
+      ctx.fillStyle = '#F3DCE8';
       ctx.font = '500 36px "Montserrat", sans-serif';
       wrapLines(ctx, desc, W - 140, titleLines.length > 3 ? 2 : 3).forEach((line) => { ctx.fillText(line, 70, y); y += 52; });
     }
@@ -655,17 +655,17 @@ async function createStory(a) {
     // Pie
     ctx.fillStyle = 'rgba(255,255,255,.18)';
     ctx.fillRect(70, H - 250, W - 140, 2);
-    ctx.fillStyle = '#FFD45C';
+    ctx.fillStyle = '#F5C97A';
     ctx.font = '700 30px "JetBrains Mono", monospace';
     ctx.fillText(`${(a.source_name || S.hostOf(a.link) || 'SOHA').toUpperCase()} · ${S.relativeTime(a.pubDate)}`, 70, H - 190);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '600 34px "Montserrat", sans-serif';
     ctx.fillText(`${t('storyRead')} ${location.host}`, 70, H - 130);
     const bar = ctx.createLinearGradient(0, 0, W, 0);
-    bar.addColorStop(0, '#A50E26');
-    bar.addColorStop(0.3, '#A50E26');
-    bar.addColorStop(0.3, '#D4AF37');
-    bar.addColorStop(0.33, '#D4AF37');
+    bar.addColorStop(0, '#9D174D');
+    bar.addColorStop(0.3, '#9D174D');
+    bar.addColorStop(0.3, '#E2A07E');
+    bar.addColorStop(0.33, '#E2A07E');
     bar.addColorStop(0.33, '#EC4899');
     bar.addColorStop(1, '#EC4899');
     ctx.fillStyle = bar;

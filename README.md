@@ -35,7 +35,7 @@ Portal de noticias **Gold Editorial · Art Déco Nocturne** conectado a **NewsDa
 
 | Área | Detalle |
 |---|---|
-| **Diseño** | Estética premium Gold Editorial: modo oscuro por defecto (`#0B0D10`) y modo claro (`#F4F6F9`), persistencia en `localStorage` (`aurum_theme`), contraste WCAG 2.2 AAA, 100 % responsive desde 320 px hasta 4K. |
+| **Diseño** | Paleta armónica ciruela `#3A0F2E`, frambuesa `#9D174D`, rosa y oro rosa; modo claro blanco por defecto y modo oscuro ciruela profundo, persistencia en `localStorage` (`aurum_theme`), contraste WCAG 2.2 AAA, 100 % responsive desde 320 px hasta 4K. |
 | **Tipografía** | `Cinzel` (emblema), `Playfair Display` (titulares), `Montserrat` (lectura), `JetBrains Mono` (datos y chips). Párrafos con `line-height` 1.7–1.8 y ancho óptimo de lectura. |
 | **Menú sticky** | Logo vectorial, búsqueda con *debounce* de 400 ms y botón de limpiar, filtros de país / idioma / "Con Foto", idioma de interfaz, tema Sol/Luna, menú hamburguesa en móvil y barra de 8 categorías con iconos. |
 | **Ticker** | "ÚLTIMA HORA / BREAKING NEWS / DERNIÈRE MINUTE" con indicador en tiempo real del estado de la caché. |

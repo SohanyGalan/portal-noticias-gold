@@ -383,7 +383,7 @@ function applyTheme(theme) {
   state.theme = theme;
   el.html.setAttribute('data-theme', theme);
   storage.set('aurum_theme', theme);
-  $('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#FFFFFF' : '#0B0D10');
+  $('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#FFFFFF' : '#150A13');
 }
 
 function applyI18n() {
@@ -1325,8 +1325,8 @@ async function init() {
   await load(1);
 
   console.log('%c✦ SOHA NEWS ✦%c The Gold Standard in Global Journalism — Sohany Galán García',
-    'background:linear-gradient(135deg,#FFF2A3,#F5C518,#D4AF37,#996515);color:#1A1206;font:700 14px Cinzel,serif;padding:6px 12px;border-radius:6px',
-    'color:#D4AF37;font:italic 12px Georgia,serif');
+    'background:linear-gradient(135deg,#FFE9DC,#F5C97A,#E2A07E,#8E2F5C);color:#2A0A20;font:700 14px Cinzel,serif;padding:6px 12px;border-radius:6px',
+    'color:#E2A07E;font:italic 12px Georgia,serif');
 }
 
 /** API interna para el módulo de funciones premium (premium.js). */

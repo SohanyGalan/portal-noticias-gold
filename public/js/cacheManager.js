@@ -164,7 +164,10 @@ export class NewsCacheManager {
 
     if (error && !bucket.articles.length) throw error;
 
-    if (requestsMade > 0 || bucket.demo) this.writeBucket(sig, bucket);
+    // Solo se guarda en caché lo que vino de la API (o el modo demo sin clave). Un respaldo por
+    // caída de red o cuota agotada NO se guarda: así se reintenta la API en la siguiente carga.
+    const esRespaldoTemporal = bucket.demo && bucket.reason !== 'demo';
+    if ((requestsMade > 0 || bucket.demo) && !esRespaldoTemporal) this.writeBucket(sig, bucket);
     if (requestsMade === 0) { this.stats.hits += 1; this.stats.creditsSaved += 1; } else { this.stats.misses += 1; }
 
     const totalKnownPages = Math.max(1, Math.ceil(bucket.articles.length / this.pageSize));
