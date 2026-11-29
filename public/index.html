@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/dev-profile.css">
 </head>
 <body>
 <div class="root">
@@ -155,55 +156,63 @@
     <nav class="pagination" id="pagination" data-i18n-attr="aria-label:paginationLabel"></nav>
   </main>
 
-  <!-- ======================= AUTORÍA (datos públicos de github.com/SohanyGalan) ======================= -->
-  <section class="author" id="author" aria-labelledby="authorName">
+  <!-- ======================= PERFIL DEV (datos públicos de github.com/SohanyGalan) ======================= -->
+  <section class="author dev-profile" id="author" aria-labelledby="authorName">
+    <span class="dev-sparkle s1" aria-hidden="true">✦</span>
+    <span class="dev-sparkle s2" aria-hidden="true">✧</span>
+    <span class="dev-sparkle s3" aria-hidden="true">♡</span>
+    <span class="dev-sparkle s4" aria-hidden="true">✦</span>
     <div class="container author-grid">
-      <div>
-        <p class="kicker" data-i18n="authorKicker">✦ Dirección editorial y desarrollo</p>
-        <div class="author-card">
-          <img class="author-avatar" src="https://avatars.githubusercontent.com/u/177758508?v=4" alt="Sohany Galán García" width="132" height="132" loading="lazy">
-          <div>
-            <h2 id="authorName">Sohany Galán García</h2>
-            <p class="role-line"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="authorRole">Desarrollo Web · Ingeniería en Sistemas y Computación · República Dominicana</span></p>
-            <div class="badges">
-              <span class="badge badge-black"><i class="fa-solid fa-code" aria-hidden="true"></i> Web Developer</span>
-              <span class="badge badge-red"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Project Manager</span>
-              <span class="badge badge-blue"><i class="fa-brands fa-java" aria-hidden="true"></i> Java &amp; JavaScript</span>
-              <span class="badge badge-yellow"><i class="fa-solid fa-flag" aria-hidden="true"></i> <span data-i18n="badgeCountry">República Dominicana</span></span>
+      <div class="dev-main">
+        <p class="dev-kicker"><span class="dev-kicker-code">&lt;/&gt;</span> <span data-i18n="authorKicker">Perfil de desarrollo</span></p>
+
+        <div class="dev-card dev-hero">
+          <div class="dev-avatar-wrap">
+            <img class="dev-avatar" src="https://avatars.githubusercontent.com/u/177758508?v=4" alt="Sohany Galán García" width="140" height="140" loading="lazy">
+            <span class="dev-status"><span class="dev-status-dot"></span>online</span>
+          </div>
+          <div class="dev-hero-text">
+            <h2 id="authorName">Sohany Galán García <span class="dev-heart" aria-hidden="true">♡</span></h2>
+            <p class="dev-role"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="authorRole">Desarrollo Web · Ingeniería en Sistemas y Computación · República Dominicana</span></p>
+            <div class="dev-tags">
+              <span class="dev-tag"><i class="fa-solid fa-code" aria-hidden="true"></i> Web Developer</span>
+              <span class="dev-tag"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Project Manager</span>
+              <span class="dev-tag"><i class="fa-brands fa-java" aria-hidden="true"></i> Java &amp; JavaScript</span>
+              <span class="dev-tag"><i class="fa-solid fa-heart" aria-hidden="true"></i> <span data-i18n="badgeCountry">República Dominicana</span></span>
             </div>
           </div>
         </div>
 
-        <div class="bio">
+        <div class="dev-card bio">
           <p data-i18n="bio1">Hola, soy Sohany Galán García, de República Dominicana. Me apasionan la programación y la gestión de proyectos, y siempre busco nuevos retos para seguir creciendo en el desarrollo de software.</p>
           <p data-i18n="bio2">Bachiller Técnico en Desarrollo y Administración de Aplicaciones Informáticas. Actualmente curso Ingeniería en Sistemas y Computación.</p>
           <p data-i18n="bio3">Me encanta descubrir nuevas tecnologías y ponerme a prueba en proyectos reales: tiendas online con carrito y facturas PDF, portafolios interactivos, informes digitales con Next.js y ahora SOHA NEWS.</p>
         </div>
 
-        <div class="stack">
-          <h3>Frontend</h3>
+        <div class="dev-card stack">
+          <h3><span class="dev-h-icon">01</span> Frontend</h3>
           <ul class="pills">
-            <li class="pill"><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML5</li>
-            <li class="pill"><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS3</li>
-            <li class="pill"><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</li>
-            <li class="pill"><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i>Bootstrap 5</li>
+            <li class="pill"><i class="devicon-html5-plain" aria-hidden="true"></i>HTML5</li>
+            <li class="pill"><i class="devicon-css3-plain" aria-hidden="true"></i>CSS3</li>
+            <li class="pill"><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</li>
+            <li class="pill"><i class="devicon-bootstrap-plain" aria-hidden="true"></i>Bootstrap 5</li>
             <li class="pill"><i class="devicon-nextjs-plain" aria-hidden="true"></i>Next.js + MDX</li>
           </ul>
-          <h3 data-i18n="stackLang">Lenguajes y Backend</h3>
+          <h3><span class="dev-h-icon">02</span> <span data-i18n="stackLang">Lenguajes y Backend</span></h3>
           <ul class="pills">
-            <li class="pill"><i class="devicon-java-plain colored" aria-hidden="true"></i>Java</li>
-            <li class="pill"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i>Node.js</li>
+            <li class="pill"><i class="devicon-java-plain" aria-hidden="true"></i>Java</li>
+            <li class="pill"><i class="devicon-nodejs-plain" aria-hidden="true"></i>Node.js</li>
             <li class="pill"><i class="devicon-express-original" aria-hidden="true"></i>Express</li>
             <li class="pill"><i class="fa-solid fa-plug" aria-hidden="true"></i>APIs REST</li>
           </ul>
-          <h3 data-i18n="stackTools">Herramientas y Despliegue</h3>
+          <h3><span class="dev-h-icon">03</span> <span data-i18n="stackTools">Herramientas y Despliegue</span></h3>
           <ul class="pills">
-            <li class="pill"><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</li>
+            <li class="pill"><i class="devicon-git-plain" aria-hidden="true"></i>Git</li>
             <li class="pill"><i class="devicon-github-original" aria-hidden="true"></i>GitHub</li>
             <li class="pill"><i class="devicon-vercel-original" aria-hidden="true"></i>Vercel</li>
-            <li class="pill"><i class="devicon-vscode-plain colored" aria-hidden="true"></i>VS Code</li>
+            <li class="pill"><i class="devicon-vscode-plain" aria-hidden="true"></i>VS Code</li>
           </ul>
-          <h3 data-i18n="featured">Proyectos destacados</h3>
+          <h3><span class="dev-h-icon">04</span> <span data-i18n="featured">Proyectos destacados</span></h3>
           <ul class="pills">
             <li><a class="pill" href="https://github.com/SohanyGalan/luxury-motors-elite" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-car" aria-hidden="true"></i>Luxury Motors Elite</a></li>
             <li><a class="pill" href="https://github.com/SohanyGalan/shopmaster" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>ShopMaster</a></li>
@@ -215,18 +224,38 @@
         <div class="socials" id="socialLinks"></div>
       </div>
 
-      <a class="yt-card gh-card" id="ghCard" href="https://github.com/SohanyGalan" target="_blank" rel="noopener noreferrer">
-        <div class="yt-head">
-          <span class="yt-logo"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
-          <div><strong>@SohanyGalan</strong><span data-i18n="ghSub">Mi perfil en GitHub</span></div>
+      <aside class="dev-side">
+        <div class="dev-terminal" role="img" aria-label="sohany.js">
+          <div class="dev-term-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="dev-term-title">sohany.js</span>
+          </div>
+<pre class="dev-term-body" aria-hidden="true"><code><span class="tk-k">const</span> <span class="tk-v">sohany</span> = {
+  <span class="tk-p">rol</span>: <span class="tk-s">"Web Dev &amp; PM"</span>,
+  <span class="tk-p">stack</span>: [<span class="tk-s">"HTML"</span>, <span class="tk-s">"CSS"</span>, <span class="tk-s">"JS"</span>, <span class="tk-s">"Java"</span>],
+  <span class="tk-p">estudia</span>: <span class="tk-s">"Ing. en Sistemas"</span>,
+  <span class="tk-p">pais</span>: <span class="tk-s">"República Dominicana"</span>,
+  <span class="tk-p">motivacion</span>: <span class="tk-s">"nuevos retos ✨"</span>,
+  <span class="tk-p">cafe</span>: <span class="tk-b">true</span>,
+};
+
+<span class="tk-c">// SOHA NEWS: hecho con amor y código ♡</span>
+<span class="tk-v">sohany</span>.<span class="tk-f">crear</span>(<span class="tk-s">"el futuro"</span>);<span class="dev-cursor"></span></code></pre>
         </div>
-        <div class="gh-stats">
-          <span><b id="ghRepos">10</b> <span data-i18n="ghRepos">repos públicos</span></span>
-          <span><b id="ghFollowers">15</b> <span data-i18n="ghFollowers">seguidores</span></span>
-        </div>
-        <p data-i18n="ghText">Código abierto de mis proyectos web: e-commerce, portafolios, informes digitales y este portal de noticias.</p>
-        <span class="yt-cta"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="ghCta">Ver mi GitHub</span></span>
-      </a>
+
+        <a class="dev-card dev-gh" id="ghCard" href="https://github.com/SohanyGalan" target="_blank" rel="noopener noreferrer">
+          <div class="dev-gh-head">
+            <span class="dev-gh-logo"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+            <div><strong>@SohanyGalan</strong><span data-i18n="ghSub">Mi perfil en GitHub</span></div>
+          </div>
+          <div class="dev-gh-stats">
+            <span><b id="ghRepos">10</b><small data-i18n="ghRepos">repos públicos</small></span>
+            <span><b id="ghFollowers">15</b><small data-i18n="ghFollowers">seguidores</small></span>
+          </div>
+          <p data-i18n="ghText">Código abierto de mis proyectos web: e-commerce, portafolios, informes digitales y este portal de noticias.</p>
+          <span class="dev-gh-cta"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="ghCta">Ver mi GitHub</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </aside>
     </div>
   </section>
 
