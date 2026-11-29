@@ -1,0 +1,13 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+
+# Vercel / sistema
+.vercel
+.DS_Store
+Thumbs.db
+npm-debug.log*

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SOHA NEWS — The Gold Standard in Global Journalism</title>
+  <meta name="description" content="SOHA NEWS: portal editorial premium de noticias globales en tiempo real con lectura completa, traducción ES/EN/FR y narración por voz.">
+  <meta name="author" content="Sohany Galán García">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:title" content="SOHA NEWS — The Gold Standard in Global Journalism">
+  <meta property="og:description" content="Noticias globales con estética Gold Editorial, lectura completa y narración por voz.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Aplicar el tema antes de pintar para evitar parpadeo -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('aurum_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('aurum_lang');
+        if (l === 'es' || l === 'en' || l === 'fr') document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="root">
+  <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <canvas class="gold-dust" id="goldDust" aria-hidden="true"></canvas>
+
+  <!-- Banner de cortesía: Modo Demostración -->
+  <div class="demo-banner" id="demoBanner" role="status" hidden>
+    <i class="fa-solid fa-flask-vial" aria-hidden="true"></i>
+    <p id="demoBannerText" data-i18n="demoBanner">Modo Demostración: no hay API Key configurada. Estás viendo el catálogo curado de SOHA.</p>
+    <button class="icon-btn" id="demoClose" type="button" data-i18n-attr="aria-label:close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </div>
+
+  <!-- ======================= MASTHEAD STICKY ======================= -->
+  <header class="masthead" id="top">
+    <div class="edition-strip">
+      <div class="container edition-inner">
+        <span><span class="on-air" data-i18n="onAir">EN DIRECTO</span><span class="edition-label" data-i18n="edition">Edición Áurea</span> · <span id="editionDate">—</span></span>
+        <ul class="world-clocks" id="worldClocks" aria-label="World clocks"></ul>
+      </div>
+    </div>
+
+    <div class="container masthead-main">
+      <a class="brand" href="/" aria-label="SOHA NEWS — Inicio">
+        <img class="brand-logo" src="/assets/logo.svg" alt="" width="52" height="52">
+        <span class="brand-text">
+          <span class="brand-name">SOHA NEWS</span>
+          <span class="brand-tagline">The Gold Standard in Global Journalism</span>
+        </span>
+      </a>
+
+      <div class="search" role="search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <label for="searchInput" class="sr-only" data-i18n="searchLabel">Buscar noticias</label>
+        <input id="searchInput" type="search" autocomplete="off" maxlength="100" placeholder="Buscar en el archivo dorado…" data-i18n-attr="placeholder:searchPlaceholder">
+        <kbd aria-hidden="true">/</kbd>
+        <button class="icon-btn clear-btn" id="clearSearch" type="button" hidden data-i18n-attr="aria-label:clearSearch"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="controlsPanel" data-i18n-attr="aria-label:menu">
+        <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>
+      </button>
+
+      <div class="controls" id="controlsPanel">
+        <label class="field">
+          <span data-i18n="country">País</span>
+          <select class="select" id="countrySelect">
+            <option value="all" data-i18n="allCountries">Todos</option>
+            <option value="es">🇪🇸 ES</option>
+            <option value="mx">🇲🇽 MX</option>
+            <option value="us">🇺🇸 US</option>
+            <option value="co">🇨🇴 CO</option>
+            <option value="ar">🇦🇷 AR</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="newsLanguage">Idioma noticias</span>
+          <select class="select" id="languageSelect">
+            <option value="all" data-i18n="allLanguages">Todos</option>
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="uiLanguage">Interfaz</span>
+          <select class="select" id="uiLangSelect">
+            <option value="es">ES · Castellano</option>
+            <option value="en">EN · English</option>
+            <option value="fr">FR · Français</option>
+          </select>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="imageSwitch">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span data-i18n="withPhoto">Con Foto</span>
+        </label>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" data-i18n-attr="aria-label:themeToggle">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="category-bar" data-i18n-attr="aria-label:categoriesLabel">
+      <div class="container">
+        <ul class="category-list" id="categoryList">
+          <li><button class="cat-btn" type="button" data-category="top" aria-current="true"><i class="fa-solid fa-crown" aria-hidden="true"></i><span data-i18n="cat_top">Principales</span></button></li>
+          <li><button class="cat-btn" type="button" data-category="business"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="cat_business">Negocios</span></button></li>
+          <li><button class="cat-btn" type="button" data-category="technology"><i class="fa-solid fa-microchip" aria-hidden="true"></i><span data-i18n="cat_technology">Tecnología</span></button></li>
+          <li><button class="cat-btn" type="button" data-category="science"><i class="fa-solid fa-atom" aria-hidden="true"></i><span data-i18n="cat_science">Ciencia</span></button></li>
+          <li><button class="cat-btn" type="button" data-category="health"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span data-i18n="cat_health">Salud</span></button></li>
+          <li><button class="cat-btn" type="button" data-category="sports"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span data-i18n="cat_sports">Deportes</span></button></li>
+          <li><button class="cat-btn" type="button" data-category="entertainment"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i><span data-i18n="cat_entertainment">Entretenimiento</span></button></li>
+          <li><button class="cat-btn" type="button" data-category="world"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><span data-i18n="cat_world">Mundo</span></button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================= TICKER ======================= -->
+  <div class="ticker" aria-live="off">
+    <div class="container ticker-inner">
+      <span class="ticker-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="breaking">ÚLTIMA HORA</span></span>
+      <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"><span>SOHA NEWS</span></div></div>
+      <span class="cache-pill" id="cacheStatus" data-state="live" role="status">—</span>
+    </div>
+  </div>
+
+  <!-- ======================= CONTENIDO ======================= -->
+  <main id="main" class="container" tabindex="-1">
+    <div class="section-head">
+      <div>
+        <p class="kicker" id="sectionKicker">✦ SOHA · <span data-i18n="frontPage">Portada</span></p>
+        <h1 class="section-title" id="sectionTitle">Principales <em>del día</em></h1>
+        <p class="results-info" id="resultsInfo" aria-live="polite"></p>
+      </div>
+      <div class="deco-rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="status-box" id="statusBox" role="alert" hidden></div>
+    <div class="news-grid" id="newsGrid" aria-busy="true"></div>
+    <nav class="pagination" id="pagination" data-i18n-attr="aria-label:paginationLabel"></nav>
+  </main>
+
+  <!-- ======================= AUTORÍA (datos públicos de github.com/SohanyGalan) ======================= -->
+  <section class="author" id="author" aria-labelledby="authorName">
+    <div class="container author-grid">
+      <div>
+        <p class="kicker" data-i18n="authorKicker">✦ Dirección editorial y desarrollo</p>
+        <div class="author-card">
+          <img class="author-avatar" src="https://avatars.githubusercontent.com/u/177758508?v=4" alt="Sohany Galán García" width="132" height="132" loading="lazy">
+          <div>
+            <h2 id="authorName">Sohany Galán García</h2>
+            <p class="role-line"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="authorRole">Desarrollo Web · Ingeniería en Sistemas y Computación · República Dominicana</span></p>
+            <div class="badges">
+              <span class="badge badge-black"><i class="fa-solid fa-code" aria-hidden="true"></i> Web Developer</span>
+              <span class="badge badge-red"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Project Manager</span>
+              <span class="badge badge-blue"><i class="fa-brands fa-java" aria-hidden="true"></i> Java &amp; JavaScript</span>
+              <span class="badge badge-yellow"><i class="fa-solid fa-flag" aria-hidden="true"></i> <span data-i18n="badgeCountry">República Dominicana</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bio">
+          <p data-i18n="bio1">Hola, soy Sohany Galán García, de República Dominicana. Me apasionan la programación y la gestión de proyectos, y siempre busco nuevos retos para seguir creciendo en el desarrollo de software.</p>
+          <p data-i18n="bio2">Bachiller Técnico en Desarrollo y Administración de Aplicaciones Informáticas. Actualmente curso Ingeniería en Sistemas y Computación.</p>
+          <p data-i18n="bio3">Me encanta descubrir nuevas tecnologías y ponerme a prueba en proyectos reales: tiendas online con carrito y facturas PDF, portafolios interactivos, informes digitales con Next.js y ahora SOHA NEWS.</p>
+        </div>
+
+        <div class="stack">
+          <h3>Frontend</h3>
+          <ul class="pills">
+            <li class="pill"><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML5</li>
+            <li class="pill"><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS3</li>
+            <li class="pill"><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</li>
+            <li class="pill"><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i>Bootstrap 5</li>
+            <li class="pill"><i class="devicon-nextjs-plain" aria-hidden="true"></i>Next.js + MDX</li>
+          </ul>
+          <h3 data-i18n="stackLang">Lenguajes y Backend</h3>
+          <ul class="pills">
+            <li class="pill"><i class="devicon-java-plain colored" aria-hidden="true"></i>Java</li>
+            <li class="pill"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i>Node.js</li>
+            <li class="pill"><i class="devicon-express-original" aria-hidden="true"></i>Express</li>
+            <li class="pill"><i class="fa-solid fa-plug" aria-hidden="true"></i>APIs REST</li>
+          </ul>
+          <h3 data-i18n="stackTools">Herramientas y Despliegue</h3>
+          <ul class="pills">
+            <li class="pill"><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</li>
+            <li class="pill"><i class="devicon-github-original" aria-hidden="true"></i>GitHub</li>
+            <li class="pill"><i class="devicon-vercel-original" aria-hidden="true"></i>Vercel</li>
+            <li class="pill"><i class="devicon-vscode-plain colored" aria-hidden="true"></i>VS Code</li>
+          </ul>
+          <h3 data-i18n="featured">Proyectos destacados</h3>
+          <ul class="pills">
+            <li><a class="pill" href="https://github.com/SohanyGalan/luxury-motors-elite" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-car" aria-hidden="true"></i>Luxury Motors Elite</a></li>
+            <li><a class="pill" href="https://github.com/SohanyGalan/shopmaster" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>ShopMaster</a></li>
+            <li><a class="pill" href="https://github.com/SohanyGalan/informe-planeta" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i>Informe Planeta</a></li>
+            <li><a class="pill" href="https://portafolio-sohany-galan.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span data-i18n="portfolio">Portafolio</span></a></li>
+          </ul>
+        </div>
+
+        <div class="socials" id="socialLinks"></div>
+      </div>
+
+      <a class="yt-card gh-card" id="ghCard" href="https://github.com/SohanyGalan" target="_blank" rel="noopener noreferrer">
+        <div class="yt-head">
+          <span class="yt-logo"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+          <div><strong>@SohanyGalan</strong><span data-i18n="ghSub">Mi perfil en GitHub</span></div>
+        </div>
+        <div class="gh-stats">
+          <span><b id="ghRepos">10</b> <span data-i18n="ghRepos">repos públicos</span></span>
+          <span><b id="ghFollowers">15</b> <span data-i18n="ghFollowers">seguidores</span></span>
+        </div>
+        <p data-i18n="ghText">Código abierto de mis proyectos web: e-commerce, portafolios, informes digitales y este portal de noticias.</p>
+        <span class="yt-cta"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="ghCta">Ver mi GitHub</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="/assets/logo.svg" alt="" width="44" height="44"><span>SOHA NEWS</span></div>
+          <p data-i18n="footerAbout">Periodismo global con estándar de oro: datos en tiempo real, lectura completa sin salir del portal, traducción automática y narración por voz.</p>
+        </div>
+        <div>
+          <h3 data-i18n="footerExplore">Explorar</h3>
+          <ul id="footerCats"></ul>
+        </div>
+        <div>
+          <h3 data-i18n="footerTech">Tecnología</h3>
+          <ul>
+            <li><a href="https://newsdata.io/" target="_blank" rel="noopener noreferrer">NewsData.io API</a></li>
+            <li><a href="https://expressjs.com/" target="_blank" rel="noopener noreferrer">Node.js + Express</a></li>
+            <li><a href="https://vercel.com/" target="_blank" rel="noopener noreferrer">Vercel Serverless</a></li>
+            <li><a href="/api/health" target="_blank" rel="noopener">API Health</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> SOHA NEWS · <span data-i18n="footerRights">Diseño y desarrollo: Sohany Galán García. Todos los derechos reservados.</span></span>
+        <a class="btn btn-gold btn-sm" href="#top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span data-i18n="backToTop">Volver arriba</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="icon-btn back-to-top" id="backToTop" type="button" data-i18n-attr="aria-label:backToTop"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- ======================= MODAL DUAL ======================= -->
+<div class="modal" id="newsModal" hidden>
+  <div class="modal-overlay" data-close="true"></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-header">
+      <div class="tabs" role="tablist">
+        <button class="tab" id="tabRead" role="tab" type="button" aria-selected="true" aria-controls="paneRead"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span class="tab-text" data-i18n="tabRead">Noticia completa</span></button>
+        <button class="tab" id="tabWeb" role="tab" type="button" aria-selected="false" aria-controls="paneWeb" tabindex="-1"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="tab-text" data-i18n="tabWeb">Vista web</span></button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="modalClose" type="button"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span class="modal-close-text" data-i18n="close">Cerrar</span></button>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+    <div class="modal-body">
+      <!-- Pestaña 1: Lectura editorial -->
+      <section class="pane" id="paneRead" role="tabpanel" aria-labelledby="tabRead">
+        <div class="modal-scroll" id="readScroll">
+          <article class="reader">
+            <figure class="reader-hero"><img id="readerImage" src="/assets/fallback-news.svg" alt=""></figure>
+            <div class="reader-badges" id="readerBadges"></div>
+            <h2 class="reader-title" id="readerTitle">—</h2>
+            <p class="reader-lead" id="readerLead"></p>
+
+            <div class="lang-indicator" id="langIndicator" hidden></div>
+
+            <dl class="reader-meta" id="readerMeta"></dl>
+
+            <!-- Motor de narración TTS -->
+            <div class="tts-console" id="ttsConsole" data-state="idle">
+              <div class="tts-top">
+                <div class="tts-status">
+                  <span class="audio-wave-dot" aria-hidden="true"></span>
+                  <span class="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                  <span id="ttsStatus" role="status" aria-live="polite" data-i18n="ttsIdle">Listo para narrar</span>
+                </div>
+                <span class="tts-voice" id="ttsVoice"></span>
+              </div>
+              <div class="tts-buttons">
+                <button class="btn btn-gold" id="ttsPlay" type="button"><i class="fa-solid fa-headphones" aria-hidden="true"></i><span data-i18n="ttsListen">Escuchar artículo</span></button>
+                <button class="btn btn-outline" id="ttsPause" type="button" disabled><i class="fa-solid fa-pause" aria-hidden="true"></i><span data-i18n="ttsPause">Pausar</span></button>
+                <button class="btn btn-outline" id="ttsResume" type="button" disabled><i class="fa-solid fa-play" aria-hidden="true"></i><span data-i18n="ttsResume">Reanudar</span></button>
+                <button class="btn btn-outline" id="ttsStop" type="button" disabled><i class="fa-solid fa-stop" aria-hidden="true"></i><span data-i18n="ttsStop">Detener</span></button>
+              </div>
+              <div class="volume">
+                <button class="icon-btn" id="volDown" type="button" data-i18n-attr="aria-label:volumeDown"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+                <i class="fa-solid fa-volume-high volume-icon" id="volIcon" aria-hidden="true"></i>
+                <label for="volRange" class="sr-only" data-i18n="volume">Volumen</label>
+                <input type="range" id="volRange" min="0" max="100" step="1" value="90">
+                <button class="icon-btn" id="volUp" type="button" data-i18n-attr="aria-label:volumeUp"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+                <span class="volume-badge" id="volBadge">90%</span>
+              </div>
+            </div>
+
+            <aside class="takeaways" id="takeaways" aria-labelledby="takeawaysTitle">
+              <h3 id="takeawaysTitle"><i class="fa-solid fa-gem" aria-hidden="true"></i><span data-i18n="keyTakeaways">Puntos clave</span></h3>
+              <ul id="takeawaysList"></ul>
+            </aside>
+
+            <div class="reader-body" id="readerBody"></div>
+
+            <div class="reader-actions">
+              <div class="share-group">
+                <a class="btn btn-wa" id="shareWa" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+                <a class="btn btn-x" id="shareX" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a>
+                <button class="btn btn-ghost" id="shareNative" type="button"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span data-i18n="share">Compartir</span></button>
+                <button class="btn btn-ghost" id="copyLink" type="button"><i class="fa-solid fa-link" aria-hidden="true"></i><span data-i18n="copyLink">Copiar enlace</span></button>
+              </div>
+              <a class="btn btn-gold" id="sourceLink" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="goSource">Ir a la fuente oficial</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pestaña 2: WebView -->
+      <section class="pane" id="paneWeb" role="tabpanel" aria-labelledby="tabWeb" hidden>
+        <div class="webview-toolbar">
+          <button class="btn btn-ghost btn-sm" id="webReload" type="button"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span data-i18n="reload">Recargar</span></button>
+          <span class="webview-url" id="webUrl"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+          <a class="btn btn-gold btn-sm" id="webSource" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="goSource">Ir a la fuente oficial</span></a>
+          <button class="btn btn-ghost btn-sm" id="webClose" type="button"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-i18n="close">Cerrar</span></button>
+        </div>
+        <div class="webview-stage">
+          <iframe id="webFrame" title="WebView" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer" loading="lazy"></iframe>
+          <div class="web-loading" id="webLoading" hidden><div><div class="spinner"></div><p data-i18n="webLoading">Verificando si la fuente permite la vista integrada…</p></div></div>
+          <div class="web-blocked" id="webBlocked" hidden>
+            <div class="web-blocked-card">
+              <div class="shield"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+              <h3 data-i18n="webBlockedTitle">Esta fuente protege su contenido</h3>
+              <p data-i18n="webBlockedText">El portal original no permite mostrarse dentro de otras webs (X-Frame-Options / CSP). Puedes seguir leyendo la noticia completa aquí mismo o abrirla en su sitio oficial.</p>
+              <div class="actions">
+                <button class="btn btn-gold" id="webBackToRead" type="button"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="backToReading">Volver a la lectura completa</span></button>
+                <a class="btn btn-outline" id="webBlockedSource" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="goSource">Ir a la fuente oficial</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
